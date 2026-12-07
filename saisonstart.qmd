@@ -54,6 +54,21 @@ ski_season <- (all %>% filter(date >= "2012-12-31") %>% arrange(date, desc(time)
                  arrange(season)
 ski_season_long <- ski_season %>% gather(key = "which", value = "date", first:last) %>% mutate(diff = date - seasonstart) %>% arrange(date)
 
+# langlauf
+all <- (touren %>% mutate(skihalbtag = NULL, skihalbtag_fam = NULL, begleitung1 = NULL, 
+                          begleitung2 = NULL, begleitung3 = NULL, begleitung4 = NULL, beg = NULL,
+                          region = NULL, kommentar = NULL) %>% filter(sport == "Langlauf") %>% arrange(end, time))
+ll <- (all %>% select(start, end, date, time, startend))
+
+ll_season <- (all %>% filter(date >= "2012-12-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
+                 arrange(season) %>% group_by(season) %>% 
+                 summarise(n = sum(is.na(unique(date)) == FALSE), Hm = sum(hm_diff, na.rm = TRUE), first = min(date), last = max(date))) %>% 
+                 mutate(Hm_tour = round(Hm / n)) %>% 
+                 mutate(season = paste(season, " (n = ", n, ")", sep = "")) %>%
+                 mutate(seasonstart = as.Date(paste("20", substr(season, 8, 9), "-07-31", sep = ""), origin = "1899-12-30")) %>%
+                 arrange(season)
+ll_season_long <- ll_season %>% gather(key = "which", value = "date", first:last) %>% mutate(diff = date - seasonstart) %>% arrange(date)
+
 # bike
 all <- (touren %>% filter(date >= "2017-12-31") %>% mutate(skihalbtag = NULL, skihalbtag_fam = NULL, begleitung1 = NULL, begleitung2 = NULL, begleitung3 = NULL, begleitung4 = NULL,
                           beg = NULL, region = NULL, kommentar = NULL) %>% filter(sport == "Bike"))
@@ -95,6 +110,21 @@ ggplot(ski_season_long, aes(diff, season)) +
 ```
 ```{r, echo = FALSE, results = 'asis', message = FALSE, eval = TRUE}
 t1 <- select(ski_season, season, n, first, last) 
+kable(t1)
+```
+
+## Langlauf
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 7, fig.height = 5}
+ggplot(ll_season_long, aes(diff, season)) +
+        geom_line(aes(group = season)) +
+        geom_point(aes(color = which)) + scale_x_continuous(limits = c(100, 365), breaks = cumsum(xs), 
+                          labels = xs_lab) + 
+       labs(x = "Datum", y = "Saison", title = "Erstes und letztes Mal langlaufen pro Saison") + theme(legend.position = "none") 
+```
+
+```{r, echo = FALSE, results = 'asis', message = FALSE, eval = TRUE}
+t1 <- select(ll_season, season, n, first, last) 
 kable(t1)
 ```
 
