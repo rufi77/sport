@@ -112,7 +112,7 @@ pander(t1)
 # Skimodell
 
 ```{r, echo = FALSE, results = 'asis', message = FALSE, eval = TRUE}
-all_m <- (all %>% filter(date >= "2024-12-31" & date <= "2026-08-31") %>% arrange(date) %>% group_by(date) %>% slice(1) %>% 
+all_m <- (all %>% filter(date >= "2024-12-31" & date <= "2027-08-31") %>% arrange(date) %>% group_by(date) %>% slice(1) %>% 
             mutate(season = as.character(season)) %>% arrange(season))
 with(all_m, ctable(x = season, y = modell, useNA = "no", 
        prop = "t", totals = TRUE, headings = FALSE, method = "render"))
@@ -127,7 +127,7 @@ kable(sum_mod)
 # Skischuh
 
 ```{r, echo = FALSE, results = 'asis', message = FALSE, eval = TRUE}
-all_m <- (all %>% filter(date >= "2024-12-31" & date <= "2026-08-31") %>% arrange(date) %>% group_by(date) %>% slice(1) %>% 
+all_m <- (all %>% filter(date >= "2024-12-31" & date <= "2027-08-31") %>% arrange(date) %>% group_by(date) %>% slice(1) %>% 
             mutate(season = as.character(season)) %>% arrange(season))
 with(all_m, ctable(x = season, y = schuh, useNA = "no", 
        prop = "t", totals = TRUE, headings = FALSE, method = "render"))
