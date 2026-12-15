@@ -33,6 +33,12 @@ skialpin <- (all %>% filter(sport == "Skifahren") %>% arrange(date, desc(time)) 
                  arrange(season) %>% group_by(season) %>% summarise(n = sum(is.na(unique(date)) == FALSE)) %>% 
                  add_row(season = c("Winter 22/23"), n = 0) %>% arrange(season) %>% mutate(sport = "skialpin"))
 
+
+ski_dates <- (all %>% filter(sport == "Skifahren") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
+                 arrange(season) %>% group_by(season) %>% mutate(sport = "Skifahren", 
+                                                                 seasonstart = as.Date(paste("20", substr(season, 8, 9), "-11-20", sep = ""), origin = "1899-12-30"), 
+                                                                 seasonday = date - seasonstart, nr = cumsum(seasonday > 1)))
+
 # skitouren
 skitour <- (all %>% filter(sport == "Skitour") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
                  arrange(season) %>% group_by(season) %>%
@@ -40,15 +46,30 @@ skitour <- (all %>% filter(sport == "Skitour") %>% arrange(date, desc(time)) %>%
                  mutate(Hm_tour = round(Hm / n)) %>% add_row(season = c("Winter 05/06", "Winter 06/07", "Winter 09/10", "Winter 13/14", "Winter 14/15"), Hm = 0, n = 0, Hm_tour = NA) %>% 
                  arrange(season) %>% mutate(sport = "skitour")
 
+skitour_dates <- (all %>% filter(sport == "Skitour") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
+                 arrange(season) %>% group_by(season) %>% mutate(sport = "skitour", 
+                                                                 seasonstart = as.Date(paste("20", substr(season, 8, 9), "-11-20", sep = ""), origin = "1899-12-30"), 
+                                                                 seasonday = date - seasonstart, nr = cumsum(seasonday > 1)))
+
 # langlauf
 langlauf <- (all %>% filter(sport == "Langlauf", date >= "2013-12-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
                  arrange(season) %>% group_by(season) %>% 
                  summarise(n = sum(is.na(unique(date)) == FALSE), Hm = sum(hm_diff, na.rm = TRUE), Km = sum(km_manual, na.rm = TRUE))) %>% 
                  mutate(Hm_tour = round(Hm / n), sport = "langlauf") %>% arrange(season)
 
+langlauf_dates <- (all %>% filter(sport == "Langlauf") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>%
+                 arrange(season) %>% group_by(season) %>% mutate(sport = "Langlauf", 
+                                                                 seasonstart = as.Date(paste("20", substr(season, 8, 9), "-11-20", sep = ""), origin = "1899-12-30"), 
+                                                                 seasonday = date - seasonstart, nr = cumsum(seasonday > 1)))
+
+
+
 # merge them all together
 winter <- bind_rows(skialpin, skitour, langlauf) %>% arrange(season)
 ```
+
+
+
 
 # Skitouren 
 
@@ -84,6 +105,23 @@ labs(x = "Saison", y = "Höhenmeter pro Tour") + ylim(0, 2000)
 
 ```{r, echo = FALSE, results = 'asis', message = FALSE, eval = TRUE}
 pander(filter(skitour, season >= "Winter 15/16") %>% select(-sport))
+```
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
+all_hm <- (all %>% filter(sport == "Skitour", date >= "2018-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
+
+ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
+```
+
+
+
+# Ski
+
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
+all_hm <- (all %>% filter(sport == "Skifahren", date >= "2025-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
+
+ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
 ```
 
 
@@ -139,5 +177,68 @@ rownames(transposed_df) <- NULL
 transposed_df <- (transposed_df |> rowwise() |> mutate(total = sum(c(skitour, skialpin, langlauf))))
 
 pander(transposed_df)
+```
+
+
+## Skitour
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 8}
+dat <- as.data.frame(skitour_dates)
+lev0 <- unique(levels(dat$season))
+
+ss <- 21:27
+lev <- lev0[ss]
+
+par(las = 1)
+plot(0, 0, xlim = c(0, 230), ylim = c(0, 46), type = "n", xlab = "Tag seit 20tem November", ylab = "Skitourentage")
+legend("topleft", lev, lty = 1, bty = "n", col = c(1:(length(ss) - 1), grey(0.7)))
+
+for (i in 1:length(ss)){
+  dat_i <- filter(dat, season == lev[i])
+  
+  if (i < length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = i, type = "s", lty = 2)}
+  if (i == length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = grey(0.7), type = "s", lwd = 4)}
+}
+```
+
+
+## Ski
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 8}
+dat <- as.data.frame(ski_dates)
+
+par(las = 1)
+plot(0, 0, xlim = c(0, 130), ylim = c(0, 35), type = "n", xlab = "Tag seit 20tem November", ylab = "Skitage")
+legend("topleft", lev, lty = 1, bty = "n", col = c(1:(length(ss) - 1), grey(0.7)))
+
+
+for (i in 1:length(ss)){
+  dat_i <- filter(dat, season == lev[i])
+  
+  if (i < length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = i, type = "s", lty = 2)}
+  if (i == length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = grey(0.7), type = "s", lwd = 4)}
+}
+```
+
+
+## Langlauf
+
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 8}
+ss <- 25:27
+lev <- lev0[ss]
+
+dat <- as.data.frame(langlauf_dates)
+
+par(las = 1)
+plot(0, 0, xlim = c(0, 120), ylim = c(0, 30), type = "n", xlab = "Tag seit 20tem November", ylab = "Langlauftage")
+legend("topleft", lev, lty = 1, bty = "n", col = c(1:(length(ss) - 1), grey(0.7)))
+
+
+for (i in 1:length(ss)){
+  dat_i <- filter(dat, season == lev[i])
+  
+  if (i < length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = i, type = "s", lty = 2)}
+  if (i == length(ss)){lines(c(0, dat_i$seasonday), c(0, dat_i$nr), col = grey(0.7), type = "s", lwd = 4)}
+}
 ```
 
