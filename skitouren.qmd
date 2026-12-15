@@ -108,6 +108,14 @@ for (i in 1:length(tour)){
 cat(knit(text = unlist(paste(out, collapse = '\n')), quiet = TRUE))
 ```
 
+# Hoehenmeter
+
+```{r allhm, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
+all_hm <- (all %>% filter(sport == "Skitour", date >= "2018-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
+
+ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
+```
+
 
 # Hoehenmeter pro Stunde
 

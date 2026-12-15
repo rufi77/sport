@@ -73,6 +73,12 @@ labs(x = "Saison", y = "Höhenmeter")
 pander(ski_season)
 ```
 
+```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
+all_hm <- (all %>% filter(sport == "Skifahren", date >= "2025-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
+
+ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
+```
+
 # Aktuelle Saison {.tabset .tabset-fade .tabset-pills}
 
 ## Nach Datum

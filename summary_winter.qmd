@@ -107,22 +107,6 @@ labs(x = "Saison", y = "Höhenmeter pro Tour") + ylim(0, 2000)
 pander(filter(skitour, season >= "Winter 15/16") %>% select(-sport))
 ```
 
-```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
-all_hm <- (all %>% filter(sport == "Skitour", date >= "2018-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
-
-ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
-```
-
-
-
-# Ski
-
-
-```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 10, fig.height = 7}
-all_hm <- (all %>% filter(sport == "Skifahren", date >= "2025-07-31") %>% arrange(date, desc(time)) %>% group_by(date) %>% slice(1) %>% arrange(season) %>% group_by(season))
-
-ggplot(all_hm, aes(x = season, y = hm_diff, fill = "red")) + geom_boxplot() + theme(legend.position="none") + labs(x = "Saison", y = "Hm")
-```
 
 
 # Anzahl Wintersporttage
