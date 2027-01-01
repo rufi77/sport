@@ -1,0 +1,39 @@
+Nummer;Reservationsnummer;Reservation von;Reservation bis;Standort;Ziel-Standort;Kategorie;Fahrzeugnummer;Kilometer total;Kosten Total;Reservationsbemerkung;Kostenstelle;Selbstbehalt 300
+1;36692943;27.12.2026 20:30;27.12.2026 21:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;0;3;;;0
+2;36691008;27.12.2026 12:00;27.12.2026 15:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;37;41.19;;;0
+3;36670579;21.12.2026 14:30;21.12.2026 17:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;2;9.24;;;0
+4;36665814;21.12.2026 10:00;21.12.2026 14:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;29;42.48;;;0
+5;36624919;12.12.2026 12:00;12.12.2026 13:00;Interlaken Ost Bahnhof;;Economy;48715;3;4.81;;;0
+6;36589524;08.12.2026 07:00;08.12.2026 12:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;29;43.98;;;0
+7;36565008;03.12.2026 07:00;03.12.2026 11:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;35;44.65;;;0
+8;36565005;01.12.2026 23:30;02.12.2026 11:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;45;64.05;;;0
+9;36549269;27.11.2026 07:00;27.11.2026 12:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;29;41.56;;;0
+10;36549118;25.11.2026 07:30;25.11.2026 12:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;28;39.92;;;0
+11;36437489;01.11.2026 09:00;01.11.2026 10:30;Interlaken Ost Bahnhof;;Combi;48723;0;13.5;;;0
+12;36241029;13.09.2026 07:30;13.09.2026 08:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;0;3;;;0
+13;36238083;12.09.2026 10:30;12.09.2026 11:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;4;6.48;;;0
+14;36034219;26.07.2026 11:30;26.07.2026 14:30;Hochdorf Bahnhof;;Economy;32210;32;33.39;;;0
+15;35898253;23.06.2026 18:00;23.06.2026 22:30;Basel Delsbergerallee / Dornacherstrasse (IWB);;Budget Electro;43875;14;18.74;;;0
+16;35866788;20.06.2026 16:00;20.06.2026 23:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;31;48.72;;;0
+17;35770662;25.05.2026 05:00;25.05.2026 11:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;60;68.7;;;0
+18;35669239;01.05.2026 06:00;01.05.2026 13:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;59;69.65;;;0
+19;35627998;23.04.2026 07:00;23.04.2026 12:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;59;67.4;;;0
+20;35571859;09.04.2026 07:00;09.04.2026 11:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;54;59.4;;;0
+21;35563188;07.04.2026 06:00;07.04.2026 12:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;43;53.05;;;0
+22;35557302;03.04.2026 06:00;03.04.2026 11:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;27;37.95;;;0
+23;35507653;22.03.2026 12:00;22.03.2026 16:00;Interlaken Ost Bahnhof;;Economy;48715;11;18.25;;;0
+24;35488178;19.03.2026 07:00;19.03.2026 11:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;0;42;;;0
+25;35486363;17.03.2026 06:00;17.03.2026 09:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;29;33.65;;;0
+26;35479304;16.03.2026 06:00;16.03.2026 09:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;28;36.55;;;0
+27;35431746;06.03.2026 07:00;06.03.2026 13:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;29;42.65;;;0
+28;35395095;02.03.2026 08:30;02.03.2026 13:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;38;46.55;;;0
+29;35405907;27.02.2026 06:30;27.02.2026 10:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;28;29.6;;;0
+30;35391923;25.02.2026 06:30;25.02.2026 12:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;28;33.91;;;0
+31;35382093;24.02.2026 08:00;24.02.2026 11:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;38;36.05;;;0
+32;35384400;21.02.2026 15:30;21.02.2026 20:00;Interlaken Ost Bahnhof;;Economy;48715;5;15;;;0
+33;35348312;13.02.2026 07:00;13.02.2026 08:00;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;0;7.99;;;0
+34;35329973;09.02.2026 07:00;09.02.2026 10:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;0;12.91;;;0
+35;35283325;29.01.2026 07:30;29.01.2026 10:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;38;36.67;;;0
+36;35250312;24.01.2026 07:00;24.01.2026 08:00;Hochdorf Bahnhof;;Combi;44872;0;19.92;;;0
+37;35211807;14.01.2026 07:30;14.01.2026 12:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;42;41.95;;;0
+38;35211805;12.01.2026 07:30;12.01.2026 12:30;Meiringen Bahnhof / Einstellhalle Casino;;Combi;33634;22;27.83;;;0

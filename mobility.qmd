@@ -24,24 +24,36 @@ path <- "C:/rufibach/01_personal/05_Sport/40_reporting/"
 path <- paste(getwd(), "/", sep = "")
 
 mob1 <- read.csv(paste(path, "data/mobility2023_2025.csv", sep = ""), sep = ";")
-mob2 <- read.csv(paste(path, "data/export.csv", sep = ""), sep = ";")
-mob2 <- (mob2 %>% mutate(year = substr(Reservation.von, 7, 10)) %>% filter(year >= 2026) %>% select(-year))
+mob2 <- read.csv(paste(path, "data/mobility2026.csv", sep = ""), sep = ";")
+mob3 <- read.csv(paste(path, "data/mobility2027.csv", sep = ""), sep = ";")
 
-mob3 <- (rbind(mob1, mob2) %>% mutate(year = substr(Reservation.von, 7, 10), Km = Kilometer.total, Franken = Kosten.Total) %>% filter(year >= 2023))
+mob4 <- rbind(mob1, mob2, mob3) %>% mutate(year = substr(Reservation.von, 7, 10), Km = Kilometer.total, Franken = Kosten.Total) %>% filter(year >= 2023)
 
-total <- aggregate(cbind(Km, Franken) ~ year, data = mob3, FUN = sum)
+mobility <- aggregate(cbind(Km, Franken) ~ year, data = mob4, FUN = sum)
 year_frac <- as.numeric(today() - as.Date(paste(substr(today(), 1, 4), "-01-01", sep = ""), origin = "1899-12-30")) / 365.25
-total[nrow(total), 2:3] <- total[nrow(total), 2:3] / year_frac 
+year_frac <- 1
+mobility[nrow(mobility), 2:3] <- mobility[nrow(mobility), 2:3] / year_frac 
+mobility[, 4] <- mobility[, 3] / mobility[, 2]
+
+library(readxl)
+stemob <- as.data.frame(read_excel(paste(path, "data/stemob.xlsx", sep = "")))
+stemob[, 4] <- stemob[, 3] / stemob[, 2]
 ```
 
 ```{r, echo = FALSE, fig.cap = "", fig.align = "center", fig.width = 7, fig.height = 7}
-par(mfrow = c(1, 1), las = 1, mar = c(4.5, 4.5, 4.5, 1))
+mob_plot <- function(d1 = mobility, d2 = stemob, col, nam, yli){
+  
+  par(mfrow = c(1, 1), las = 1, mar = c(4.5, 4.5, 4.5, 1))
+  xs <- seq(2020, 2040, by = 1)
+  plot(d1$year, d1[, col], type = "b", col = 2, lwd = 3, lty = 2, xlab = "Jahr", 
+                      ylab = nam, main = nam, xaxt = "n", ylim = c(0, yli))
+  lines(d2$year, d2[, col], type = "b", col = 3, lwd = 3, lty = 2)
+  if (col != 4){lines(d1$year, d1[, col] + d2[, col], type = "b", col = 4, lwd = 3)}
+  legend("topleft", c("Mobility", "Stemob", "Total"), col = 2:4, lwd = 3, bty = "n", lty = c(2, 2, 1))
+  axis(1, at = xs, labels = xs)
+}
 
-xs <- seq(2020, 2040, by = 1)
-with(total, plot(year, Km, type = "b", col = 2, lwd = 3, xlab = "Jahr", ylab = "Kilometer", main = "Kilometer", xaxt = "n", ylim = c(0, 1300)))
-axis(1, at = xs, labels = xs)
-with(total, plot(year, Franken, type = "b", col = 2, lwd = 3, xlab = "Jahr", ylab = "Franken", main = "Franken", xaxt = "n", ylim = c(0, 1700)))
-axis(1, at = xs, labels = xs)
-with(total, plot(year, Franken / Km, type = "b", col = 2, lwd = 3, xlab = "Jahr", ylab = "Franken pro Kilometer", main = "Franken pro Kilometer", xaxt = "n", ylim = c(0, 2)))
-axis(1, at = xs, labels = xs)
+mob_plot(col = 2, nam = "Kilometer", yli = 2500)
+mob_plot(col = 3, nam = "Franken", yli = 2000)
+mob_plot(col = 4, nam = "Franken pro Kilometer", yli = 3)
 ```
